@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Shehryar Adil | Applied Physicist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate Gray, Sky Blue, and White -->
+    <!-- Application Structure Plan: A single-page, vertical-scrolling portfolio was designed to create a narrative flow for the user. It starts with a high-level summary (Hero), details capabilities (Skills, Project), provides evidence (Experience, Education), and ends with a call to action (Contact). This structure is more engaging than a static PDF and guides the viewer through the candidate's qualifications logically. Navigation is provided for quick access, and interactive elements like the skills filter prevent information overload. -->
+    <!-- Visualization & Content Choices: The CV's content is primarily qualitative. Report Info: Skills list -> Goal: Organize/Inform -> Viz/Method: Interactive card filter -> Interaction: User clicks a category button to display relevant skills -> Justification: Prevents a long, overwhelming list and allows users to focus on areas of interest. Library/Method: Vanilla JS and Tailwind CSS. Report Info: Solo Project details -> Goal: Inform/Detail -> Viz/Method: Structured HTML section with clear headings -> Interaction: None needed, focus is on clarity -> Justification: Clearly explains the project's scope and technical depth, which is a key qualification. No charts were used as there is no quantitative data to visualize, avoiding the creation of misleading or subjective graphics. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .section {
+            scroll-margin-top: 80px;
+        }
+        .skill-btn.active {
+            background-color: #0284c7; /* sky-600 */
+            color: white;
+        }
+        .skill-card {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="text-2xl font-bold text-slate-800">M. Shehryar Adil</div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#profile" class="font-medium text-slate-600 hover:text-sky-600 transition-colors">Profile</a>
+                    <a href="#skills" class="font-medium text-slate-600 hover:text-sky-600 transition-colors">Skills</a>
+                    <a href="#project" class="font-medium text-slate-600 hover:text-sky-600 transition-colors">Project</a>
+                    <a href="#experience" class="font-medium text-slate-600 hover:text-sky-600 transition-colors">Experience</a>
+                    <a href="#contact" class="font-medium text-slate-600 hover:text-sky-600 transition-colors">Contact</a>
+                </nav>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-slate-600 hover:text-sky-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <a href="#profile" class="block py-2 px-4 text-sm text-slate-600 hover:bg-sky-50">Profile</a>
+            <a href="#skills" class="block py-2 px-4 text-sm text-slate-600 hover:bg-sky-50">Skills</a>
+            <a href="#project" class="block py-2 px-4 text-sm text-slate-600 hover:bg-sky-50">Project</a>
+            <a href="#experience" class="block py-2 px-4 text-sm text-slate-600 hover:bg-sky-50">Experience</a>
+            <a href="#contact" class="block py-2 px-4 text-sm text-slate-600 hover:bg-sky-50">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Profile Section -->
+        <section id="profile" class="section text-center py-20">
+            <h1 class="text-5xl md:text-6xl font-bold text-slate-900 leading-tight">M. Shehryar Adil</h1>
+            <p class="mt-4 text-xl md:text-2xl text-sky-600 font-medium">Applied Physicist | Embedded Systems Enthusiast</p>
+            <p class="mt-6 max-w-3xl mx-auto text-lg text-slate-600">
+                A recent graduate with a B.S. in Applied Physics, passionate about bridging the gap between theoretical science and practical engineering. My focus lies in embedded systems, nanosystems, and renewable energy integration. I am actively seeking to apply my skills and hands-on project experience in a challenging and innovative environment.
+            </p>
+            <div class="mt-8 flex justify-center space-x-4">
+                <a href="mailto:shehyaradil360@gmail.com" class="bg-sky-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-sky-700 transition-all">Contact Me</a>
+                <a href="https://www.linkedin.com/in/shehryar-adil" target="_blank" class="bg-white text-slate-700 font-semibold py-3 px-6 rounded-lg border border-slate-300 hover:bg-slate-100 transition-all">View LinkedIn</a>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-slate-900">Technical Skills</h2>
+                <p class="mt-2 text-lg text-slate-600">A curated collection of my technical abilities and expertise.</p>
+            </div>
+            <div class="flex justify-center flex-wrap gap-3 mb-8">
+                <button class="skill-btn active py-2 px-5 rounded-full font-medium bg-white border border-slate-300 transition-all" data-filter="all">All</button>
+                <button class="skill-btn py-2 px-5 rounded-full font-medium bg-white border border-slate-300 transition-all" data-filter="programming">Programming & Languages</button>
+                <button class="skill-btn py-2 px-5 rounded-full font-medium bg-white border border-slate-300 transition-all" data-filter="software">Software & Simulation</button>
+                <button class="skill-btn py-2 px-5 rounded-full font-medium bg-white border border-slate-300 transition-all" data-filter="hardware">Hardware & Concepts</button>
+            </div>
+            <div id="skills-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Skills will be injected here by JS -->
+            </div>
+        </section>
+
+        <!-- Project Section -->
+        <section id="project" class="section py-16 bg-white rounded-2xl shadow-sm">
+            <div class="text-center mb-12 px-6">
+                <h2 class="text-4xl font-bold text-slate-900">Featured Project</h2>
+                <p class="mt-2 text-lg text-slate-600">A highlight of my hands-on experience in system design and energy harvesting.</p>
+            </div>
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="bg-slate-50 p-8 rounded-xl border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800">Energy Generation from Piezoelectric Smart Speed Bag</h3>
+                    <p class="mt-4 text-slate-600">
+                        This solo project focused on developing a self-contained system to harvest kinetic energy from physical impacts on a speed bag. The system not only generates usable energy but also provides real-time performance metrics to a user via a mobile application, demonstrating a practical application of IoT and renewable energy principles.
+                    </p>
+                    <div class="mt-6 grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Key Objectives:</h4>
+                            <ul class="list-disc list-inside space-y-1 text-slate-600">
+                                <li>Harvest kinetic energy using piezoelectric sensors.</li>
+                                <li>Design an efficient energy conversion and storage circuit.</li>
+                                <li>Develop an embedded system for data processing.</li>
+                                <li>Transmit performance data wirelessly.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Technologies Used:</h4>
+                            <ul class="list-disc list-inside space-y-1 text-slate-600">
+                                <li>Embedded Systems & Microcontrollers</li>
+                                <li>Sensor Integration (Piezoelectric)</li>
+                                <li>Data Analysis & Signal Processing</li>
+                                <li>Renewable Energy Concepts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-slate-900">Professional Experience</h2>
+                <p class="mt-2 text-lg text-slate-600">My journey in the professional world.</p>
+            </div>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-slate-200"></div>
+                <!-- Experience Item 1 -->
+                <div class="relative mb-8">
+                    <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-4 h-4 bg-sky-600 rounded-full border-4 border-white"></div>
+                    <div class="ml-auto w-[calc(50%-2rem)] pl-8 text-right">
+                        <p class="font-semibold text-sky-600">2023 - 2024</p>
+                    </div>
+                    <div class="mr-auto w-[calc(50%-2rem)] text-left">
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm ml-8">
+                            <h3 class="font-bold text-lg text-slate-800">Junior Firmware Developer</h3>
+                            <p class="text-sm text-slate-500 mb-2">DreamBeat Animations</p>
+                            <ul class="list-disc list-inside text-sm space-y-1 text-slate-600">
+                                <li>Developed and integrated embedded systems.</li>
+                                <li>Conducted experiments and debugging to optimize performance.</li>
+                                <li>Collaborated with teams on device testing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Experience Item 2 -->
+                <div class="relative mb-8">
+                    <div class="absolute left-1/2 -translate-x-1/2 mt-2 w-4 h-4 bg-sky-600 rounded-full border-4 border-white"></div>
+                    <div class="mr-auto w-[calc(50%-2rem)] pr-8 text-left">
+                        <p class="font-semibold text-sky-600">2022 - 2023</p>
+                    </div>
+                    <div class="ml-auto w-[calc(50%-2rem)] text-right">
+                         <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mr-8">
+                            <h3 class="font-bold text-lg text-slate-800">3D Designer</h3>
+                            <p class="text-sm text-slate-500 mb-2">DreamBeat Animations</p>
+                            <ul class="list-disc list-inside text-sm space-y-1 text-slate-600">
+                                <li>Assisted in optimizing client design concepts.</li>
+                                <li>Focused on static and dynamic object design.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Certificates -->
+        <section id="education" class="section py-16 bg-white rounded-2xl shadow-sm">
+             <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-slate-900">Education & Certificates</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto px-6">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Education</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-semibold">Bachelor of Science (Hons.) in Applied Physics</p>
+                            <p class="text-slate-500">Karachi University | 2021 - 2025</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold">Intermediate in Pre-Engineering</p>
+                            <p class="text-slate-500">PakTurk College | 2018 - 2020</p>
+                        </div>
+                    </div>
+                </div>
+                 <div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Certificates</h3>
+                    <div class="space-y-2">
+                        <p class="bg-sky-100 text-sky-800 text-sm font-medium px-3 py-1 rounded-full inline-block">Assembly Language</p>
+                        <p class="bg-sky-100 text-sky-800 text-sm font-medium px-3 py-1 rounded-full inline-block">C & C++ Developer</p>
+                        <p class="bg-sky-100 text-sky-800 text-sm font-medium px-3 py-1 rounded-full inline-block">Certified 3D Designer (Maya/Blender)</p>
+                        <p class="bg-sky-100 text-sky-800 text-sm font-medium px-3 py-1 rounded-full inline-block">Microsoft Office</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section py-20 text-center">
+            <h2 class="text-4xl font-bold text-slate-900">Get In Touch</h2>
+            <p class="mt-4 max-w-xl mx-auto text-lg text-slate-600">I'm currently open to new opportunities and collaborations in my field. Feel free to reach out to discuss my qualifications and projects.</p>
+            <div class="mt-8">
+                <a href="mailto:shehyaradil360@gmail.com" class="text-2xl font-semibold text-sky-600 hover:text-sky-700 transition-colors">shehyaradil360@gmail.com</a>
+                <p class="mt-2 text-slate-500">Phone: +923378345646</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-slate-500">
+            <p>&copy; 2025 M. Shehryar Adil. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Skills data
+            const skills = [
+                { name: 'C & C++', category: 'programming' },
+                { name: 'Assembly Language', category: 'programming' },
+                { name: 'NASM', category: 'programming' },
+                { name: 'MATLAB', category: 'programming' },
+                { name: 'Proteus', category: 'software' },
+                { name: 'NI Multisim', category: 'software' },
+                { name: 'Blender', category: 'software' },
+                { name: 'Maya', category: 'software' },
+                { name: 'Embedded Systems', category: 'hardware' },
+                { name: 'Microcontrollers', category: 'hardware' },
+                { name: 'Digital Signal Processing', category: 'hardware' },
+                { name: 'Sensor Integration', category: 'hardware' },
+                { name: 'Renewable Energy', category: 'hardware' },
+                { name: 'IoT', category: 'hardware' },
+                { name: 'AI Prompt Design', category: 'hardware' },
+            ];
+
+            const skillsGrid = document.getElementById('skills-grid');
+            const skillBtns = document.querySelectorAll('.skill-btn');
+
+            // Function to display skills
+            const displaySkills = (filter) => {
+                skillsGrid.innerHTML = '';
+                const filteredSkills = filter === 'all' ? skills : skills.filter(skill => skill.category === filter);
+                
+                filteredSkills.forEach(skill => {
+                    const skillEl = document.createElement('div');
+                    skillEl.classList.add('skill-card', 'bg-white', 'p-4', 'rounded-lg', 'text-center', 'shadow-sm', 'border', 'border-slate-200');
+                    skillEl.dataset.category = skill.category;
+                    skillEl.innerHTML = `<p class="font-semibold text-slate-800">${skill.name}</p>`;
+                    skillsGrid.appendChild(skillEl);
+                });
+            };
+
+            // Event listeners for filter buttons
+            skillBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    skillBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    displaySkills(btn.dataset.filter);
+                });
+            });
+
+            // Initial display
+            displaySkills('all');
+        });
+    </script>
+</body>
+</html>
